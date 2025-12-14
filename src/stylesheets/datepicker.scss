@@ -22,12 +22,30 @@
 }
 
 .react-datepicker {
-  font-family: $datepicker__font-family;
-  font-size: $datepicker__font-size;
+  // CSS Custom Properties (CSS Variables) bridge
+  // SCSS variables are used as default values, allowing both SCSS and CSS variable customization
+  --rdp-background-color: #{$datepicker__background-color};
+  --rdp-border-color: #{$datepicker__border-color};
+  --rdp-highlighted-color: #{$datepicker__highlighted-color};
+  --rdp-holidays-color: #{$datepicker__holidays-color};
+  --rdp-muted-color: #{$datepicker__muted-color};
+  --rdp-selected-color: #{$datepicker__selected-color};
+  --rdp-text-color: #{$datepicker__text-color};
+  --rdp-header-color: #{$datepicker__header-color};
+  --rdp-border-radius: #{$datepicker__border-radius};
+  --rdp-day-margin: #{$datepicker__day-margin};
+  --rdp-font-size: #{$datepicker__font-size};
+  --rdp-font-family: #{$datepicker__font-family};
+  --rdp-item-size: #{$datepicker__item-size};
+  --rdp-margin: #{$datepicker__margin};
+  --rdp-navigation-button-size: #{$datepicker__navigation-button-size};
+
+  font-family: var(--rdp-font-family);
+  font-size: var(--rdp-font-size);
   background-color: #fff;
-  color: $datepicker__text-color;
-  border: $datepicker__border;
-  border-radius: $datepicker__border-radius;
+  color: var(--rdp-text-color);
+  border: 1px solid var(--rdp-border-color);
+  border-radius: var(--rdp-border-radius);
   display: inline-block;
   position: relative;
 
@@ -54,13 +72,13 @@
   line-height: 0;
 
   .react-datepicker__triangle {
-    stroke: $datepicker__border-color;
+    stroke: var(--rdp-border-color);
   }
 
   &[data-placement^="bottom"] {
     .react-datepicker__triangle {
-      fill: $datepicker__background-color;
-      color: $datepicker__background-color;
+      fill: var(--rdp-background-color);
+      color: var(--rdp-background-color);
     }
   }
 
@@ -84,8 +102,8 @@
   &--header-bottom {
     &[data-placement^="top"] {
       .react-datepicker__triangle {
-        fill: $datepicker__background-color;
-        color: $datepicker__background-color;
+        fill: var(--rdp-background-color);
+        color: var(--rdp-background-color);
       }
     }
   }
@@ -93,9 +111,9 @@
 
 .react-datepicker__header {
   text-align: center;
-  background-color: $datepicker__background-color;
-  border-bottom: $datepicker__border;
-  border-top-left-radius: $datepicker__border-radius;
+  background-color: var(--rdp-background-color);
+  border-bottom: 1px solid var(--rdp-border-color);
+  border-top-left-radius: var(--rdp-border-radius);
   padding: 8px 0;
   position: relative;
 
@@ -110,12 +128,12 @@
   }
 
   &:not(&--has-time-select, &--middle, &--bottom) {
-    border-top-right-radius: $datepicker__border-radius;
+    border-top-right-radius: var(--rdp-border-radius);
   }
 
   // Header in middle position (between day names and days)
   &--middle {
-    border-top: $datepicker__border;
+    border-top: 1px solid var(--rdp-border-color);
     border-radius: 0;
     margin-top: 4px;
   }
@@ -123,8 +141,8 @@
   // Header in bottom position (at calendar bottom)
   &--bottom {
     border-bottom: none;
-    border-top: $datepicker__border;
-    border-radius: 0 0 $datepicker__border-radius $datepicker__border-radius;
+    border-top: 1px solid var(--rdp-border-color);
+    border-radius: 0 0 var(--rdp-border-radius) var(--rdp-border-radius);
   }
 }
 
@@ -153,9 +171,9 @@
 .react-datepicker-time__header,
 .react-datepicker-year-header {
   margin-top: 0;
-  color: $datepicker__header-color;
+  color: var(--rdp-header-color);
   font-weight: bold;
-  font-size: $datepicker__font-size * 1.18;
+  font-size: calc(var(--rdp-font-size) * 1.18);
 }
 
 h2.react-datepicker__current-month {
@@ -181,8 +199,8 @@ h2.react-datepicker__current-month {
   padding: 0;
   border: none;
   z-index: 1;
-  height: $datepicker__navigation-button-size;
-  width: $datepicker__navigation-button-size;
+  height: var(--rdp-navigation-button-size);
+  width: var(--rdp-navigation-button-size);
   text-indent: -999em;
   overflow: hidden;
 
@@ -255,7 +273,7 @@ h2.react-datepicker__current-month {
 }
 
 .react-datepicker__year {
-  margin: $datepicker__margin;
+  margin: var(--rdp-margin);
   text-align: center;
 
   &-wrapper {
@@ -272,7 +290,7 @@ h2.react-datepicker__current-month {
 }
 
 .react-datepicker__month {
-  margin: $datepicker__margin;
+  margin: var(--rdp-margin);
   text-align: center;
 
   .react-datepicker__month-text,
@@ -325,7 +343,7 @@ h2.react-datepicker__current-month {
 
 .react-datepicker__time-container {
   float: right;
-  border-left: $datepicker__border;
+  border-left: 1px solid var(--rdp-border-color);
   width: 85px;
 
   &--with-today-button {
@@ -352,7 +370,7 @@ h2.react-datepicker__current-month {
       ul.react-datepicker__time-list {
         list-style: none;
         margin: 0;
-        height: calc(195px + (#{$datepicker__item-size} / 2));
+        height: calc(195px + (var(--rdp-item-size) / 2));
         overflow-y: scroll;
         padding-right: 0;
         padding-left: 0;
@@ -366,21 +384,21 @@ h2.react-datepicker__current-month {
 
           &:hover {
             cursor: pointer;
-            background-color: $datepicker__background-color;
+            background-color: var(--rdp-background-color);
           }
 
           &--selected {
-            background-color: $datepicker__selected-color;
+            background-color: var(--rdp-selected-color);
             color: white;
             font-weight: bold;
 
             &:hover {
-              background-color: $datepicker__selected-color;
+              background-color: var(--rdp-selected-color);
             }
           }
 
           &--disabled {
-            color: $datepicker__muted-color;
+            color: var(--rdp-muted-color);
 
             &:hover {
               cursor: default;
@@ -394,25 +412,25 @@ h2.react-datepicker__current-month {
 }
 
 .react-datepicker__week-number {
-  color: $datepicker__muted-color;
+  color: var(--rdp-muted-color);
   display: inline-block;
-  width: $datepicker__item-size;
-  line-height: $datepicker__item-size;
+  width: var(--rdp-item-size);
+  line-height: var(--rdp-item-size);
   text-align: center;
-  margin: $datepicker__day-margin;
+  margin: var(--rdp-day-margin);
 
   &.react-datepicker__week-number--clickable {
     cursor: pointer;
 
     &:not(.react-datepicker__week-number--selected):hover {
-      border-radius: $datepicker__border-radius;
-      background-color: $datepicker__background-color;
+      border-radius: var(--rdp-border-radius);
+      background-color: var(--rdp-background-color);
     }
   }
 
   &--selected {
-    border-radius: $datepicker__border-radius;
-    background-color: $datepicker__selected-color;
+    border-radius: var(--rdp-border-radius);
+    background-color: var(--rdp-selected-color);
     color: #fff;
 
     &:hover {
@@ -437,16 +455,16 @@ h2.react-datepicker__current-month {
 .react-datepicker__day-name,
 .react-datepicker__day,
 .react-datepicker__time-name {
-  color: $datepicker__text-color;
+  color: var(--rdp-text-color);
   display: inline-block;
-  width: $datepicker__item-size;
-  line-height: $datepicker__item-size;
+  width: var(--rdp-item-size);
+  line-height: var(--rdp-item-size);
   text-align: center;
-  margin: $datepicker__day-margin;
+  margin: var(--rdp-day-margin);
 
   &--disabled {
     cursor: default;
-    color: $datepicker__muted-color;
+    color: var(--rdp-muted-color);
   }
 }
 
@@ -457,8 +475,8 @@ h2.react-datepicker__current-month {
   cursor: pointer;
 
   &:not([aria-disabled="true"]):hover {
-    border-radius: $datepicker__border-radius;
-    background-color: $datepicker__background-color;
+    border-radius: var(--rdp-border-radius);
+    background-color: var(--rdp-background-color);
   }
 
   &--today {
@@ -466,8 +484,8 @@ h2.react-datepicker__current-month {
   }
 
   &--highlighted {
-    border-radius: $datepicker__border-radius;
-    background-color: $datepicker__highlighted-color;
+    border-radius: var(--rdp-border-radius);
+    background-color: var(--rdp-highlighted-color);
     color: #fff;
 
     &:not([aria-disabled="true"]):hover {
@@ -488,8 +506,8 @@ h2.react-datepicker__current-month {
 
   &--holidays {
     position: relative;
-    border-radius: $datepicker__border-radius;
-    background-color: $datepicker__holidays-color;
+    border-radius: var(--rdp-border-radius);
+    background-color: var(--rdp-holidays-color);
     color: #fff;
 
     .overlay {
@@ -525,8 +543,8 @@ h2.react-datepicker__current-month {
   &--selected,
   &--in-selecting-range,
   &--in-range {
-    border-radius: $datepicker__border-radius;
-    background-color: $datepicker__selected-color;
+    border-radius: var(--rdp-border-radius);
+    background-color: var(--rdp-selected-color);
     color: #fff;
 
     &:not([aria-disabled="true"]):hover {
@@ -538,7 +556,7 @@ h2.react-datepicker__current-month {
   }
 
   &--keyboard-selected {
-    border-radius: $datepicker__border-radius;
+    border-radius: var(--rdp-border-radius);
     background-color: color.adjust(
       $datepicker__selected-color,
       $lightness: 45%
@@ -561,14 +579,14 @@ h2.react-datepicker__current-month {
   &--in-range:not(&--in-selecting-range) {
     .react-datepicker__month--selecting-range &,
     .react-datepicker__year--selecting-range & {
-      background-color: $datepicker__background-color;
-      color: $datepicker__text-color;
+      background-color: var(--rdp-background-color);
+      color: var(--rdp-text-color);
     }
   }
 
   &--disabled {
     cursor: default;
-    color: $datepicker__muted-color;
+    color: var(--rdp-muted-color);
 
     .overlay {
       position: absolute;
@@ -611,7 +629,7 @@ h2.react-datepicker__current-month {
 .react-datepicker__month-read-view,
 .react-datepicker__month-year-read-view {
   border: 1px solid transparent;
-  border-radius: $datepicker__border-radius;
+  border-radius: var(--rdp-border-radius);
   position: relative;
 
   &:hover {
@@ -638,15 +656,15 @@ h2.react-datepicker__current-month {
 .react-datepicker__year-dropdown,
 .react-datepicker__month-dropdown,
 .react-datepicker__month-year-dropdown {
-  background-color: $datepicker__background-color;
+  background-color: var(--rdp-background-color);
   position: absolute;
   width: 50%;
   left: 25%;
   top: 30px;
   z-index: 1;
   text-align: center;
-  border-radius: $datepicker__border-radius;
-  border: $datepicker__border;
+  border-radius: var(--rdp-border-radius);
+  border: 1px solid var(--rdp-border-color);
 
   &:hover {
     cursor: pointer;
@@ -668,8 +686,8 @@ h2.react-datepicker__current-month {
   margin-right: auto;
 
   &:first-of-type {
-    border-top-left-radius: $datepicker__border-radius;
-    border-top-right-radius: $datepicker__border-radius;
+    border-top-left-radius: var(--rdp-border-radius);
+    border-top-right-radius: var(--rdp-border-radius);
   }
 
   &:last-of-type {
@@ -677,12 +695,12 @@ h2.react-datepicker__current-month {
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
-    border-bottom-left-radius: $datepicker__border-radius;
-    border-bottom-right-radius: $datepicker__border-radius;
+    border-bottom-left-radius: var(--rdp-border-radius);
+    border-bottom-right-radius: var(--rdp-border-radius);
   }
 
   &:hover {
-    background-color: $datepicker__muted-color;
+    background-color: var(--rdp-muted-color);
 
     .react-datepicker__navigation--years-upcoming {
       border-bottom-color: color.adjust(
@@ -720,7 +738,7 @@ h2.react-datepicker__current-month {
 
   &::after {
     cursor: pointer;
-    background-color: $datepicker__selected-color;
+    background-color: var(--rdp-selected-color);
     color: #fff;
     border-radius: 50%;
     height: 16px;
@@ -739,14 +757,14 @@ h2.react-datepicker__current-month {
 
     &::after {
       cursor: default;
-      background-color: $datepicker__muted-color;
+      background-color: var(--rdp-muted-color);
     }
   }
 }
 
 .react-datepicker__today-button {
-  background: $datepicker__background-color;
-  border-top: $datepicker__border;
+  background: var(--rdp-background-color);
+  border-top: 1px solid var(--rdp-border-color);
   cursor: pointer;
   text-align: center;
   font-weight: bold;
@@ -784,7 +802,7 @@ h2.react-datepicker__current-month {
 
   .react-datepicker__current-month,
   .react-datepicker-time__header {
-    font-size: $datepicker__font-size * 1.8;
+    font-size: calc(var(--rdp-font-size) * 1.8);
   }
 }
 
