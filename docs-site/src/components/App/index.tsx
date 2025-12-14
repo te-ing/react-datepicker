@@ -5,6 +5,7 @@ import Toast from "./Toast";
 import { initializeTsxTransformer } from "../tsxTransformer";
 import logo from "./logo.png";
 import ribbon from "./ribbon.png";
+import "./theme-toggle.scss";
 
 const Example: React.FC = () => {
   const [isOpen, setIsOpen] = useState<boolean>(true);
@@ -35,29 +36,51 @@ const Example: React.FC = () => {
   );
 };
 
-const Root: React.FC = () => (
-  <div>
-    <div className="hero">
-      <div className="hero__content">
-        <h1 className="hero__title">React Datepicker</h1>
-        <div className="hero__crafted-by">
-          <a href="https://hackerone.com" className="hero__crafted-by-link">
-            Crafted by{" "}
-            <img
-              src={logo}
-              className="hero__image"
-              alt="HackerOne"
-              title="HackerOne"
-            />
-          </a>
-        </div>
-        <div className="hero__example">
-          <Example />
+const Root: React.FC = () => {
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(false);
+
+  useEffect(() => {
+    // Apply dark mode class to body
+    if (isDarkMode) {
+      document.body.classList.add("dark-mode");
+    } else {
+      document.body.classList.remove("dark-mode");
+    }
+  }, [isDarkMode]);
+
+  return (
+    <div>
+      <button
+        className="theme-toggle"
+        onClick={() => setIsDarkMode(!isDarkMode)}
+        aria-label="Toggle dark mode"
+        title={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+      >
+        {isDarkMode ? "☀️" : "🌙"}
+      </button>
+
+      <div className="hero">
+        <div className="hero__content">
+          <h1 className="hero__title">React Datepicker</h1>
+          <div className="hero__crafted-by">
+            <a href="https://hackerone.com" className="hero__crafted-by-link">
+              Crafted by{" "}
+              <img
+                src={logo}
+                className="hero__image"
+                alt="HackerOne"
+                title="HackerOne"
+              />
+            </a>
+          </div>
+          <div className="hero__example">
+            <Example />
+          </div>
         </div>
       </div>
-    </div>
-    <div className="wrapper">
-      <h1>React Datepicker</h1>
+
+      <div className="wrapper">
+        <h1>React Datepicker</h1>
       <p className="badges">
         <a href="https://npmjs.org/package/react-datepicker">
           <img
@@ -103,17 +126,19 @@ const Root: React.FC = () => (
         Below are examples which also can be edited directly via the editor on
         the left side and will be rendered on the right.
       </p>
-    </div>
-    <div className="wrapper">
-      <ExampleComponents />
-    </div>
+      </div>
 
-    <a href="https://github.com/Hacker0x01/react-datepicker/">
-      <img className="github-ribbon" src={ribbon} alt="Fork me on GitHub" />
-    </a>
+      <div className="wrapper">
+        <ExampleComponents />
+      </div>
 
-    <Toast />
-  </div>
-);
+      <a href="https://github.com/Hacker0x01/react-datepicker/">
+        <img className="github-ribbon" src={ribbon} alt="Fork me on GitHub" />
+      </a>
+
+      <Toast />
+    </div>
+  );
+};
 
 export default Root;

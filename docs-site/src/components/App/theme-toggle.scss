@@ -1,0 +1,69 @@
+// Dark mode styles
+.dark-mode {
+  // Override react-datepicker CSS variables for dark mode
+  // All styles automatically update because datepicker.scss uses these CSS variables
+  .react-datepicker {
+    --rdp-background-color: #2d2d2d;
+    --rdp-border-color: #444;
+    --rdp-highlighted-color: #5ba3ff;
+    --rdp-holidays-color: #d32f2f;
+    --rdp-muted-color: #888;
+    --rdp-selected-color: #5ba3ff;
+    --rdp-text-color: #e0e0e0;
+    --rdp-header-color: #fff;
+
+    // Only need to override the root background since it's hardcoded to #fff
+    background-color: #2d2d2d;
+  }
+
+  // Override input styles
+  .react-datepicker__current-month {
+    border: none;
+  }
+
+  // Override input styles (not controlled by CSS variables in datepicker.scss)
+  .react-datepicker__input-container input {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+    border-color: #444;
+  }
+
+  // Override time container background (hardcoded to white in datepicker.scss)
+  .react-datepicker__time-container .react-datepicker__time {
+    background: #2d2d2d;
+  }
+}
+
+// Theme toggle button styles
+.theme-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgb(0, 0, 0, 0.15);
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgb(0, 0, 0, 0.2);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus {
+    outline: 2px solid #216ba5;
+    outline-offset: 2px;
+  }
+}
